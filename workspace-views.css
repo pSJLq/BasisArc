@@ -1,0 +1,679 @@
+/* BasisArc directory and account ledger. Scoped to these two workspace views. */
+#modal:has(.basisWorkspace),
+#modal:has(.basisWorkspace #list) {
+  box-sizing: border-box;
+  width: min(1056px, calc(100vw - 40px));
+  max-width: none;
+  max-height: min(880px, calc(100dvh - 40px));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 24px 72px #0005;
+  overscroll-behavior: contain;
+}
+#modal:has(#portfolioLedger) { width: min(914px, calc(100vw - 40px)); }
+#modal:has(.basisWorkspace) > .modalHead {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  min-height: 47px;
+  padding: 7px 21px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bar);
+  color: var(--text);
+}
+#modal:has(.basisWorkspace) > .modalHead h2 {
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 650;
+}
+#modal:has(.basisWorkspace) > .modalHead #dismiss {
+  min-width: 34px;
+  min-height: 32px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+#modal:has(.basisWorkspace) > .modalHead #dismiss:hover { color: var(--text); background: var(--surface); }
+#modal:has(.basisWorkspace) > #content { display: block; margin: 0; }
+.basisWorkspace {
+  --ws-highlight: color-mix(in srgb, var(--accent) 10%, var(--bar));
+  --ws-rule: var(--line);
+  background: var(--panel);
+  color: var(--text);
+  min-width: 0;
+  padding: 0 21px 14px;
+}
+.basisWorkspace h3, .basisWorkspace h4, .basisWorkspace p, .basisWorkspace dl, .basisWorkspace dd, .basisWorkspace dt { margin: 0; }
+.basisWorkspace :is(button,input,select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.basisWorkspace .wsMast {
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  column-gap: 22px;
+  padding: 21px 0 19px;
+  border-bottom: 1px solid var(--ws-rule);
+}
+#content .basisWorkspace .wsKicker,
+.basisWorkspace .wsMastAside > span,
+.basisWorkspace .wsLedgerLabel > span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.3;
+}
+.basisWorkspace .wsMast h3 {
+  color: var(--text);
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  margin: 4px 0 7px;
+}
+#content .basisWorkspace .wsMast p:not(.wsKicker) { color: var(--muted); font-size: 13px; }
+.basisWorkspace .wsMastAside {
+  min-width: 148px;
+  display: grid;
+  gap: 5px;
+  padding: 3px 0 3px 14px;
+  border-left: 2px solid var(--accent);
+}
+.basisWorkspace .wsMastAside strong {
+  font: 600 15px/1.15 ui-monospace, Consolas, monospace;
+  letter-spacing: -.015em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.basisWorkspace .wsMastAside small { color: var(--muted); font-size: 10px; white-space: normal; }
+.basisWorkspace .wsPortfolioStatus strong.green { color: var(--green); }
+.basisWorkspace .wsMarketTools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(132px, 176px);
+  align-items: end;
+  gap: 12px;
+  padding-top: 13px;
+}
+.basisWorkspace .wsMarketTools label {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+}
+#content .basisWorkspace .wsMarketTools label > span {
+  font: 600 10px/1.3 ui-monospace, Consolas, monospace;
+  letter-spacing: .04em;
+}
+#content .basisWorkspace .wsMarketTools :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--control);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--text);
+  font-size: 13px;
+  margin: 0;
+}
+#content .basisWorkspace .wsSearch input { padding-right: 35px; }
+.basisWorkspace .wsSearch input::placeholder { color: var(--muted); opacity: 1; }
+.basisWorkspace .wsSearch kbd {
+  position: absolute;
+  right: 9px;
+  bottom: 11px;
+  color: var(--muted);
+  min-width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  pointer-events: none;
+}
+.basisWorkspace .wsSearch input:not(:placeholder-shown) + kbd { display: none; }
+.basisWorkspace .wsControls {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 5px 0 0;
+}
+.basisWorkspace .wsFilters { display: flex; flex-wrap: wrap; gap: 0 13px; min-width: 0; }
+#content .basisWorkspace .wsFilters button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 2px;
+  color: var(--muted);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.1;
+  font-size: 12px;
+}
+.basisWorkspace .wsFilters button span {
+  color: var(--muted);
+  font: 10px/1 ui-monospace, Consolas, monospace;
+}
+#content .basisWorkspace .wsFilters button:is(:hover,[aria-pressed="true"]) { color: var(--text); }
+.basisWorkspace .wsFilters button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+}
+.basisWorkspace .wsResults {
+  color: var(--muted);
+  white-space: nowrap;
+  font: 11px/1.1 ui-monospace, Consolas, monospace;
+}
+.basisWorkspace .wsTable {
+  --ws-columns: minmax(135px, 1.65fr) minmax(95px, 1fr) minmax(72px, .70fr) minmax(105px, 1fr) minmax(76px, .72fr) 68px;
+  border: 1px solid var(--ws-rule);
+  border-top: 2px solid var(--ws-rule);
+}
+.basisWorkspace .wsMarketColumns,
+.basisWorkspace .marketRow {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr);
+  align-items: stretch;
+  min-width: 0;
+  gap: 0;
+  padding: 0;
+}
+.basisWorkspace .wsMarketColumns > div,
+#content .basisWorkspace .marketRow .wsMarketEntry {
+  display: grid;
+  grid-template-columns: var(--ws-columns);
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 0 11px 0 0;
+  text-align: left;
+}
+.basisWorkspace .wsMarketColumns {
+  color: var(--muted);
+  background: var(--bar);
+  border-bottom: 1px solid var(--ws-rule);
+  min-height: 31px;
+  font: 600 9px/1.1 ui-monospace, Consolas, monospace;
+  letter-spacing: .04em;
+}
+.basisWorkspace .wsMarketColumns > div > span:not(:first-child) { text-align: right; }
+.basisWorkspace #list { overflow: visible; max-height: none; }
+.basisWorkspace .marketRow { border: 0; border-bottom: 1px solid var(--subline); }
+.basisWorkspace .marketRow:last-child { border-bottom: 0; }
+.basisWorkspace .marketRow:is(:hover,:focus-within) { background: var(--surface); }
+.basisWorkspace .marketRow.is-current { background: var(--ws-highlight); box-shadow: inset 2px 0 var(--accent); }
+#content .basisWorkspace .wsFavorite {
+  justify-self: center;
+  align-self: center;
+  min-width: 32px;
+  height: 41px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+}
+#content .basisWorkspace .wsFavorite.gold { color: var(--gold); }
+#content .basisWorkspace .wsFavorite:hover { color: var(--text); }
+.basisWorkspace .wsFavorite svg { width: 15px; height: 15px; }
+.basisWorkspace .wsFavorite[aria-pressed="true"] svg { fill: currentColor; }
+#content .basisWorkspace .marketRow .wsMarketEntry {
+  min-height: 61px;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font: 12px/1.15 ui-monospace, Consolas, monospace;
+  white-space: nowrap;
+  flex: none;
+}
+.basisWorkspace .wsMarketEntry > span, .basisWorkspace .marketRow span:last-child { min-width: 0; }
+.basisWorkspace .wsContract {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  min-width: 0;
+  gap: 8px;
+}
+.basisWorkspace .wsContract > span:last-child { min-width: 0; display: grid; gap: 4px; text-align: left; }
+.basisWorkspace .wsContract strong { color: var(--text); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.basisWorkspace .wsContract strong em { color: var(--muted); font-style: normal; font-size: 11px; }
+.basisWorkspace .wsContract small { display: flex; align-items: center; gap: 5px; font-size: 9px; color: var(--muted); white-space: nowrap; }
+.basisWorkspace .wsContract .coin,
+.basisWorkspace .wsContract .coin.sm { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 2px; }
+.basisWorkspace .wsContract .coin svg { width: 21px; height: 21px; }
+.basisWorkspace .wsMarketState { color: var(--muted); white-space: nowrap; }
+.basisWorkspace .wsMarketState.is-restricted { color: var(--gold); }
+.basisWorkspace .wsMarketMetric { min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.basisWorkspace .wsMarketMetric > small { display: none; }
+.basisWorkspace .wsMarketMetric > span { display: block; white-space: nowrap; }
+.basisWorkspace .wsMarketMetric em { color: var(--muted); font-size: 9px; font-style: normal; }
+.basisWorkspace .wsTrend { color: var(--muted); text-align: right; }
+.basisWorkspace .wsTrend .spark { width: 62px; height: 25px; }
+.basisWorkspace .wsEmpty {
+  min-height: 190px;
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 7px;
+  padding: 15px;
+  text-align: center;
+}
+.basisWorkspace .wsEmpty strong { font-size: 15px; }
+.basisWorkspace .wsEmpty p { max-width: 350px; font-size: 12px; }
+.basisWorkspace .wsFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  padding-top: 10px;
+  font-size: 10px;
+}
+.basisWorkspace .wsFoot > span { display: flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
+.basisWorkspace .wsFoot > span i { width: 5px; height: 5px; background: var(--accent); flex: 0 0 5px; }
+.basisWorkspace .wsFoot p { font-size: 10px; }
+.basisWorkspace .wsLedgerSheet {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+  margin: 12px 0 0;
+  border: 1px solid var(--ws-rule);
+}
+.basisWorkspace .wsLedgerBalance, .basisWorkspace .wsLedgerAccess { min-width: 0; padding: 14px; }
+.basisWorkspace .wsLedgerAccess { border-left: 1px solid var(--ws-rule); background: var(--bar); }
+.basisWorkspace h4 { color: var(--text); font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+.basisWorkspace .wsLedgerHero { padding: 1px 0 14px; }
+.basisWorkspace .wsLedgerHero p { font-size: 11px; }
+.basisWorkspace .wsBigBalance { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; margin: 4px 0; color: var(--text); min-width: 0; }
+.basisWorkspace .wsBigBalance strong {
+  font: 500 clamp(31px, 5vw, 53px)/1 ui-monospace, Consolas, monospace;
+  letter-spacing: -.065em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.basisWorkspace .wsBigBalance small { color: var(--muted); font: 600 11px/1 ui-monospace, Consolas, monospace; }
+.basisWorkspace :is(.wsLedgerNumbers,.wsWalletNumbers,.wsPosition) {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  border-top: 1px solid var(--subline);
+}
+.basisWorkspace :is(.wsLedgerNumbers,.wsWalletNumbers,.wsPosition) > div {
+  padding: 8px 8px 8px 0;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.basisWorkspace .wsLedgerNumbers > div:nth-child(n+3) { border-top: 1px solid var(--subline); }
+.basisWorkspace :is(.wsLedgerNumbers,.wsWalletNumbers,.wsPosition) dt { color: var(--muted); font-size: 11px; line-height: 1.2; }
+.basisWorkspace :is(.wsLedgerNumbers,.wsWalletNumbers,.wsPosition) dd {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  column-gap: 4px;
+  flex-wrap: wrap;
+  font: 13px/1.15 ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.basisWorkspace :is(.wsLedgerNumbers,.wsWalletNumbers,.wsPosition) small { font-size: 9px; color: var(--muted); }
+.basisWorkspace .wsLedgerAccess h4 { margin: 4px 0 7px; }
+.basisWorkspace .wsLedgerAccess > p:not(.wsKicker) { font-size: 12px; }
+.basisWorkspace .wsWalletAddress, .basisWorkspace .wsOwner code {
+  display: block;
+  max-width: 100%;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  font: 11px/1.3 ui-monospace, Consolas, monospace;
+}
+.basisWorkspace .wsOwner { margin-top: 6px; color: var(--gold); font-size: 11px; }
+.basisWorkspace .wsWalletNumbers { margin-top: 11px; }
+#content .basisWorkspace .wsWalletCaution { border-left: 2px solid var(--gold); padding-left: 8px; }
+.basisWorkspace .wsLedgerActions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+#content .basisWorkspace .wsLedgerActions :is(.primary,.secondary) {
+  min-height: 44px;
+  padding: 5px 9px;
+  border-radius: 0;
+  font-size: 11px;
+}
+#content .basisWorkspace .wsTextButton {
+  min-height: 34px;
+  border: 0;
+  border-radius: 0;
+  padding: 0 3px;
+  color: var(--accent);
+  background: transparent;
+  font-size: 11px;
+}
+#content .basisWorkspace .wsTextButton:hover { text-decoration: underline; }
+.basisWorkspace .wsLedgerMarket, .basisWorkspace .wsLedgerActive {
+  min-width: 0;
+  display: flex;
+  gap: 10px 24px;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--ws-rule);
+  padding: 10px 0;
+}
+.basisWorkspace .wsLedgerMarket { margin-top: 12px; }
+.basisWorkspace .wsLedgerLabel { flex: 0 0 auto; display: grid; gap: 4px; }
+.basisWorkspace .wsLedgerLabel > strong { color: var(--text); font: 600 13px/1.2 ui-monospace, Consolas, monospace; }
+.basisWorkspace .wsLedgerMarket p, .basisWorkspace .wsLedgerActive p { font-size: 11px; }
+.basisWorkspace .wsPosition { border: 0; grid-template-columns: repeat(3,minmax(0,1fr)); flex-basis: 60%; }
+.basisWorkspace .wsPosition > div { padding: 0 5px 0 0; }
+.basisWorkspace .wsMarketChips { display: flex; gap: 3px; justify-content: flex-end; flex-wrap: wrap; }
+#content .basisWorkspace .wsMarketChips button {
+  gap: 5px;
+  min-height: 35px;
+  padding: 4px 7px;
+  border: 1px solid var(--subline);
+  color: var(--text);
+  background: var(--surface);
+  border-radius: 0;
+  font: 11px/1 ui-monospace, Consolas, monospace;
+}
+.basisWorkspace .wsMarketChips button span { color: var(--accent); }
+.basisWorkspace .wsLedgerFoot { border-top: 1px solid var(--ws-rule); padding-top: 1px; }
+.basisWorkspace .wsLedgerFoot > div { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+@media (max-width: 800px) {
+  .basisWorkspace .wsTable {
+    --ws-columns: minmax(127px, 1.45fr) minmax(83px, .81fr) minmax(67px,.64fr) minmax(94px,.90fr) minmax(68px,.62fr);
+  }
+  .basisWorkspace :is(.wsTrend,.wsMarketColumns > div > span:last-child) { display: none; }
+}
+@media (max-width: 590px) {
+  #modal:has(.basisWorkspace),
+  #modal:has(.basisWorkspace #list) {
+    width: calc(100vw - 12px);
+    max-height: calc(100dvh - 12px);
+  }
+  #modal:has(.basisWorkspace) > .modalHead { min-height: 45px; padding: 3px 10px; }
+  #modal:has(.basisWorkspace) > .modalHead #dismiss { width: 42px; height: 42px; }
+  .basisWorkspace { padding: 0 9px 10px; }
+  .basisWorkspace .wsMast { min-height: 0; align-items: flex-start; column-gap: 7px; padding: 10px 0 11px; }
+  .basisWorkspace .wsMast h3 { font-size: clamp(23px, 6.2vw, 28px); margin: 5px 0; }
+  #content .basisWorkspace .wsMast p:not(.wsKicker) { font-size: 11px; line-height: 1.35; }
+  .basisWorkspace .wsMastAside { min-width: 94px; max-width: 36%; padding: 2px 0 2px 6px; gap: 4px; }
+  .basisWorkspace .wsMastAside strong { font-size: 12px; }
+  .basisWorkspace .wsMastAside small { font-size: 9px; }
+  #content .basisWorkspace .wsMastAside > span { font-size: 8px; }
+  .basisWorkspace .wsMarketTools { grid-template-columns: minmax(0,1fr) 101px; gap: 6px; padding-top: 8px; }
+  #content .basisWorkspace .wsMarketTools :is(input,select) { height: 44px; padding: 0 5px; font-size: 12px; }
+  #content .basisWorkspace .wsSearch input { padding-right: 7px; }
+  .basisWorkspace .wsSearch kbd { display: none; }
+  .basisWorkspace .wsControls { gap: 3px; margin: 0; }
+  .basisWorkspace .wsFilters { gap: 0 6px; }
+  #content .basisWorkspace .wsFilters button { min-height: 44px; font-size: 11px; gap: 2px; padding: 0 1px; }
+  .basisWorkspace .wsFilters button span { font-size: 9px; }
+  .basisWorkspace .wsResults { font-size: 9px; }
+  .basisWorkspace .wsMarketColumns { display: none; }
+  .basisWorkspace .marketRow { grid-template-columns: 43px minmax(0,1fr); }
+  #content .basisWorkspace .wsFavorite { min-width: 43px; min-height: 44px; }
+  #content .basisWorkspace .marketRow .wsMarketEntry {
+    min-height: 63px;
+    grid-template-columns: minmax(0,1.24fr) minmax(0,.82fr) minmax(0,.76fr);
+    grid-template-areas: "contract last funding" "contract change funding";
+    gap: 1px 4px;
+    align-content: center;
+    padding: 0 4px 0 1px;
+    font-size: 11px;
+  }
+  .basisWorkspace .wsContract { grid-area: contract; gap: 5px; }
+  .basisWorkspace .wsContract .coin.sm { width: 21px; height: 21px; flex-basis: 21px; }
+  .basisWorkspace .wsContract .coin svg { width: 17px; height: 17px; }
+  .basisWorkspace .wsContract strong { font-size: 12px; }
+  .basisWorkspace .wsContract strong em { font-size: 9px; }
+  .basisWorkspace .wsContract small { gap: 3px; font-size: 8px; }
+  .basisWorkspace .wsCap, .basisWorkspace .wsVolume { display: none; }
+  .basisWorkspace .wsMarketMetric em { font-size: 8px; }
+  .basisWorkspace .wsLast { grid-area: last; }
+  .basisWorkspace .wsLast em { display: none; }
+  .basisWorkspace .wsChange { grid-area: change; padding-right: 2px; }
+  .basisWorkspace .wsFunding {
+    grid-area: funding;
+    align-self: stretch;
+    display: grid;
+    align-content: center;
+    border-inline-start: 1px solid var(--subline);
+    padding-inline-start: 5px;
+  }
+  .basisWorkspace .wsFunding > span > em { display: block; margin-top: 2px; }
+  .basisWorkspace .wsFunding > small { display: block; color: var(--muted); font-size: 8px; margin-bottom: 3px; }
+  .basisWorkspace .wsLedgerSheet { grid-template-columns: minmax(0,1fr); margin-top: 8px; }
+  .basisWorkspace .wsLedgerBalance, .basisWorkspace .wsLedgerAccess { padding: 10px; }
+  .basisWorkspace .wsLedgerAccess { border: 0; border-top: 1px solid var(--ws-rule); }
+  .basisWorkspace .wsLedgerHero { padding-bottom: 8px; }
+  .basisWorkspace .wsLedgerMarket, .basisWorkspace .wsLedgerActive { gap: 7px; align-items: start; flex-wrap: wrap; }
+  .basisWorkspace .wsLedgerMarket { margin-top: 9px; }
+  .basisWorkspace .wsPosition { flex-basis: 100%; }
+  .basisWorkspace .wsMarketChips { justify-content: flex-start; }
+  #content .basisWorkspace :is(.wsTextButton,.wsMarketChips button) { min-height: 44px; }
+  .basisWorkspace .wsLedgerFoot { gap: 0 5px; justify-content: space-between; }
+  .basisWorkspace .wsLedgerFoot > div { gap: 5px; }
+}
+@media (max-width: 359px) {
+  .basisWorkspace .wsContract strong em { display: none; }
+  .basisWorkspace .wsMarketMetric:not(.wsFunding) em { display: none; }
+  .basisWorkspace .wsControls { flex-wrap: wrap; }
+  .basisWorkspace .wsMastAside { min-width: 80px; }
+}
+
+/* Funding desk: explicit destination, separate wallet and MarginBank ledgers. */
+#modal:has(.basisWorkspace.wsFundingDesk) { width: min(924px, calc(100vw - 40px)); }
+.basisWorkspace .wsFundingGrid {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  margin: 12px 0 0;
+  border: 1px solid var(--ws-rule);
+}
+.basisWorkspace :is(.wsFundingWallet,.wsFundMargin) {
+  min-width: 0;
+  padding: clamp(11px, 2vw, 18px);
+}
+.basisWorkspace .wsFundingWallet { background: var(--bar); border-right: 1px solid var(--ws-rule); }
+.basisWorkspace :is(.wsFundingWallet,.wsFundMargin) h4 { margin: 4px 0 8px; }
+#content .basisWorkspace :is(.wsFundingWallet,.wsFundMargin) p:not(.wsKicker) { font-size: 12px; line-height: 1.45; }
+#content .basisWorkspace .wsFundingWallet :is(p:not(.wsKicker),a,details) { margin-top: 8px; }
+#content .basisWorkspace .wsFundingWallet #fundConnect { margin-top: 8px; padding: 6px 12px; }
+.basisWorkspace .wsFundsAddress {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) max-content;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 7px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.basisWorkspace :is(.wsFundsAddress,.wsFundingToken) code {
+  max-width: 100%;
+  color: var(--text);
+  font: 11px/1.2 ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.basisWorkspace .wsFundsAddress code { user-select: all; }
+#content .basisWorkspace .wsFundsAddress .secondary {
+  min-height: 38px;
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 0;
+  white-space: nowrap;
+}
+#content .basisWorkspace .wsCopyStatus { color: var(--muted); min-height: 1.45em; }
+.basisWorkspace :is(.wsFundsAssets,.wsFundsBalances) {
+  min-width: 0;
+  margin-top: 10px;
+  padding: 0;
+  border-top: 1px solid var(--ws-rule);
+}
+.basisWorkspace :is(.wsFundsAssets,.wsFundsBalances) > div {
+  display: grid;
+  grid-template-columns: minmax(86px, 1fr) minmax(0, 1.08fr);
+  gap: 6px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--subline);
+}
+.basisWorkspace :is(.wsFundsAssets,.wsFundsBalances) dt { font-size: 11px; color: var(--muted); }
+.basisWorkspace .wsFundsAssets dt { color: var(--text); font: 600 11px/1.3 ui-monospace, Consolas, monospace; }
+.basisWorkspace :is(.wsFundsAssets,.wsFundsBalances) dd {
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  color: var(--text);
+  text-align: right;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.basisWorkspace .wsFundsAssets dd { color: var(--muted); }
+.basisWorkspace .wsFundsBalances dd strong { font: 600 12px/1.25 ui-monospace, Consolas, monospace; }
+.basisWorkspace .wsFundsBalances dd small { color: var(--muted); }
+.basisWorkspace .wsFundingWallet > a { display: inline-flex; min-height: 27px; align-items: center; font-size: 12px; }
+.basisWorkspace .wsFundingToken { padding-top: 5px; border-top: 1px solid var(--subline); font-size: 11px; color: var(--muted); }
+.basisWorkspace .wsFundingToken summary { min-height: 27px; cursor: pointer; color: var(--text); }
+.basisWorkspace .wsFundingToken code { display: block; }
+.basisWorkspace .wsFundAmount { display: grid; gap: 4px; margin: 11px 0 0; color: var(--muted); }
+#content .basisWorkspace .wsFundAmount input {
+  width: 100%; min-width: 0; padding: 8px;
+  min-height: 43px; margin: 0;
+  border: 1px solid var(--control);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--text);
+  font: 14px/1.2 ui-monospace, Consolas, monospace;
+}
+.basisWorkspace .wsFundActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 6px;
+  margin: 7px 0 0;
+}
+#content .basisWorkspace .wsFundActions > button { border-radius: 0; min-height: 44px; padding: 4px 5px; font-size: 11px; }
+#content .basisWorkspace .wsFundMargin .wsFundMessage { min-height: 6px; margin: 3px 0 2px; color: var(--gold); }
+#content .basisWorkspace .wsFundMargin .wsFundUnavailable { margin-top: 7px; color: var(--muted); }
+#content .basisWorkspace .wsFundMargin .warn { color: var(--gold); margin-top: 7px; }
+#content .basisWorkspace .wsFundMargin .wsRevoke { color: var(--red); }
+#content .basisWorkspace .wsFundMargin #fundRefresh { border-radius: 0; margin-top: 8px; }
+@media (max-width: 590px) {
+  #modal:has(.basisWorkspace.wsFundingDesk) { width: calc(100vw - 12px); }
+  .basisWorkspace .wsFundingGrid { grid-template-columns: minmax(0,1fr); margin-top: 8px; }
+  .basisWorkspace .wsFundingWallet { border-right: 0; border-bottom: 1px solid var(--ws-rule); }
+  #content .basisWorkspace .wsFundsAddress .secondary { min-height: 44px; }
+  #content .basisWorkspace :is(.wsFundingWallet,.wsFundMargin) p:not(.wsKicker) { font-size: 11px; }
+  .basisWorkspace .wsFundingWallet > a, .basisWorkspace .wsFundingToken summary { min-height: 39px; }
+}
+
+/* Funding source switch and trading permissions for the deliberate advanced path. */
+.basisWorkspace .wsFundSource { margin-top: 12px; }
+.basisWorkspace .wsFundSource > h4 { margin: 0 0 6px; font-size: 13px; }
+.basisWorkspace .wsFundSource > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+#content .basisWorkspace .wsPathButton {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  justify-content: stretch;
+  gap: 4px;
+  min-height: 55px;
+  border: 1px solid var(--control);
+  border-radius: 0;
+  background: var(--bar);
+  color: var(--text);
+  padding: 6px 9px;
+  text-align: left;
+}
+.basisWorkspace .wsPathButton strong { font-size: 12px; line-height: 1.15; }
+.basisWorkspace .wsPathButton small { color: var(--muted); font-size: 10px; line-height: 1.2; }
+#content .basisWorkspace .wsPathButton:hover { background: var(--surface); }
+#content .basisWorkspace .wsPathButton[aria-pressed="true"] { border-color: var(--accent); background: var(--ws-highlight); box-shadow: inset 2px 0 var(--accent); }
+#content .basisWorkspace .wsFundBridgeNotice {
+  color: var(--gold);
+  border-left: 2px solid currentColor;
+  padding-left: 7px;
+  margin-top: 4px;
+}
+.basisWorkspace .wsFundSteps { display: grid; gap: 7px; list-style: none; padding: 0; margin: 10px 0; }
+.basisWorkspace .wsFundSteps li { display: grid; grid-template-columns: 7px minmax(0,1fr); gap: 6px; }
+.basisWorkspace .wsFundSteps li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.basisWorkspace .wsFundSteps strong { font-size: 12px; }
+.basisWorkspace .wsFundSteps p { margin-top: 2px; }
+.basisWorkspace .wsBridgeLinks { display: flex; flex-wrap: wrap; column-gap: 8px; align-items: center; margin: 7px 0; }
+#content .basisWorkspace .wsBridgeLinks a {
+  display: flex;
+  align-items: center;
+  min-height: 39px;
+  padding: 3px 6px;
+  color: var(--accent);
+  font-size: 11px;
+}
+#content .basisWorkspace .wsBridgeLinks #openOfficialBridge { border: 1px solid var(--control); background: var(--surface); color: var(--text); }
+.basisWorkspace .wsLedgerAdvanced { margin-top: 8px; border-top: 1px solid var(--subline); color: var(--muted); }
+.basisWorkspace .wsLedgerAdvanced summary {
+  min-height: 38px;
+  padding: 7px 0;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text);
+}
+.basisWorkspace .wsLedgerAdvanced summary span { margin-right: 4px; color: var(--muted); font: 9px/1 ui-monospace, Consolas, monospace; }
+#content .basisWorkspace .wsLedgerAdvanced p { font-size: 11px; }
+#content .basisWorkspace .wsLedgerAdvanced #operatorMode { margin-top: 7px; min-height: 44px; border-radius: 0; font-size: 11px; }
+@media (max-width: 590px) {
+  .basisWorkspace .wsFundSource { margin-top: 8px; }
+  .basisWorkspace .wsFundSource > div { gap: 5px; }
+  #content .basisWorkspace .wsPathButton { padding: 6px 6px; }
+  .basisWorkspace .wsPathButton strong { font-size: 11px; }
+  .basisWorkspace .wsPathButton small { font-size: 9px; }
+  #content .basisWorkspace .wsBridgeLinks a, .basisWorkspace .wsLedgerAdvanced summary { min-height: 44px; }
+}
+
+/* Read-only asset preview for the official Somnia Global to Tokyo lane. */
+.basisWorkspace .wsBridgeChainPair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin: 8px 0; }
+.basisWorkspace .wsBridgeChainPair > div { min-width: 0; padding: 5px 7px; border: 1px solid var(--subline); background: var(--bar); }
+.basisWorkspace .wsBridgeChainPair dt, .basisWorkspace .wsRoutePreview dt { color: var(--muted); font-size: 10px; }
+.basisWorkspace .wsBridgeChainPair dd { margin-top: 3px; color: var(--text); font-size: 12px; font-weight: 600; }
+.basisWorkspace .wsBridgeInputs { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,.7fr); gap: 6px; margin: 8px 0 6px; }
+.basisWorkspace .wsBridgeInputs label { display: grid; gap: 4px; min-width: 0; color: var(--muted); }
+#content .basisWorkspace .wsBridgeInputs :is(input,select) {
+  box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; margin: 0; padding: 5px 6px;
+  border: 1px solid var(--control); border-radius: 0;
+  color: var(--text); background: var(--field); font-size: 12px;
+}
+#content .basisWorkspace #previewGlobalBridge { min-height: 44px; border-radius: 0; }
+#content .basisWorkspace .wsRouteStatus { margin-top: 6px; color: var(--gold); }
+.basisWorkspace .wsRoutePreview { margin-top: 6px; padding: 7px; border: 1px solid var(--line); background: var(--bar); }
+.basisWorkspace .wsRoutePreview dl { display: grid; gap: 5px; }
+.basisWorkspace .wsRoutePreview dl > div { min-width: 0; }
+.basisWorkspace .wsRoutePreview dd { font-size: 11px; color: var(--text); overflow-wrap: anywhere; }
+.basisWorkspace .wsRoutePreview code { font: 10px/1.2 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+#content .basisWorkspace .wsRoutePreview p { margin-top: 6px; }
+
+
+html[data-x-preview='true'] #balance{display:none!important}

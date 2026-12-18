@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.tokyo.infra.mainnet.somnia.network https://tokyo-prd.smk.somnia.host wss://api.tokyo.infra.mainnet.somnia.network https://auth.privy.io; frame-src https://www.tradingview-widget.com/embed-widget/advanced-chart/ https://auth.privy.io/apps/cmxrfee02003u0fl87xylqcws/embedded-wallets; base-uri 'none'; form-action 'none'; object-src 'none';"><meta name="referrer" content="no-referrer"><title>BasisArc | Somnia Tokyo Perpetuals</title>
+<link rel="icon" href="/logo.svg"><script src="/theme.js"></script><link rel="preload" href="/snapshot.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/workspace-views.css"><script type="module" src="/app.js"></script>
+</head><body>
+<a class="skip" href="#workspace">Skip to trading workspace</a>
+<header class="topbar">
+ <a href="/" class="logo" aria-label="BasisArc perpetuals home">
+  <img class="brandGlyph" src="/logo.svg" alt="" width="28" height="28">
+  <span>BasisArc</span>
+ </a>
+ <nav aria-label="Primary">
+  <button class="active" id="terminal" aria-current="page">Trade</button>
+  <button data-markets>Markets</button>
+  <button id="portfolio">Portfolio</button>
+ </nav>
+<div id="favorites" aria-label="Favorite markets">
+ <button class="icon watchlist" data-markets title="Manage watchlist" aria-label="Manage watchlist"><i data-lucide="star" aria-hidden="true"></i></button>
+ <div id="ticker"></div>
+</div>
+ <div class="grow"></div>
+ <button class="icon" id="settings" title="Settings" aria-label="Settings"><i data-lucide="settings-2" aria-hidden="true"></i></button>
+ <button class="wallet" id="wallet" aria-label="Wallet and account" title="Wallet and account"><i data-lucide="wallet" aria-hidden="true"></i><span>Connect wallet</span></button>
+</header>
+<main id="workspace" tabindex="-1">
+<section id="summary" tabindex="-1" aria-label="Market overview">
+ <div class="marketIdentity"><button id="pair" data-markets>Select market</button><small class="marketKind">Perpetual<span class="marketNetwork"> · Tokyo Mainnet</span></small></div>
+ <div id="marketStats" aria-label="Market statistics"></div>
+ <label class="mobileStatsToggle"><input id="marketDetails" type="checkbox" aria-label="Show more market statistics" aria-controls="marketStats"><span>More <i data-lucide="chevron-down" aria-hidden="true"></i></span></label>
+</section>
+<div class="mobileTools"><fieldset class="mobileViews">
+ <legend class="srOnly">Market view</legend>
+ <label><input id="mobileChart" type="radio" name="mobileView" checked aria-controls="chartPanel"><span><i data-lucide="chart-candlestick" aria-hidden="true"></i>Chart</span></label>
+ <label><input id="mobileBook" type="radio" name="mobileView" aria-controls="depth"><span><i data-lucide="layers-2" aria-hidden="true"></i>Order book</span></label>
+</fieldset><button class="mobileActivity mobileOrder" data-jump="ticket" aria-label="Jump to order form">Order <i data-lucide="arrow-down" aria-hidden="true"></i></button><button class="mobileActivity" data-jump="activity">Activity <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
+<section id="chartPanel" tabindex="-1" aria-labelledby="chartTitle" data-chart-mode="native">
+ <div class="chartModeBar">
+  <h2 class="chartTitle" id="chartTitle">Chart</h2>
+  <fieldset id="chartViewPicker" class="chartModes">
+   <legend class="srOnly">Chart source</legend>
+   <label><input type="radio" name="chartSource" value="native" aria-controls="chart" checked><span>Native</span></label>
+   <label><input type="radio" name="chartSource" value="reference" aria-controls="referenceChart"><span>Reference</span></label>
+  </fieldset>
+  <div class="grow"></div>
+  <button type="button" class="icon" id="expand" title="Toggle fullscreen chart" aria-label="Toggle fullscreen chart"><i data-lucide="maximize-2" aria-hidden="true"></i></button>
+ </div>
+ <div class="chartControlBar">
+  <div class="toolbar" id="chartNativeToolbar">
+   <div id="frames" aria-label="Chart timeframe"></div>
+   <span class="sep" aria-hidden="true"></span>
+   <button type="button" class="icon" id="kind" title="Toggle candlesticks or line" aria-label="Toggle candlesticks or line"><i data-lucide="chart-candlestick" aria-hidden="true"></i></button>
+   <button type="button" id="indicators" aria-label="Indicators" title="Indicators"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i><span>Indicators</span></button>
+   <button type="button" class="icon" id="resetView" title="Reset chart zoom" aria-label="Reset chart zoom"><i data-lucide="scan" aria-hidden="true"></i></button>
+  </div>
+  <div id="chartContext" class="chartContext" aria-label="Chart data source"></div>
+  <div id="referenceChartContext" class="referenceContext" aria-label="Reference chart data source" hidden></div>
+ </div>
+ <div class="chartViewport">
+  <div class="chartDrawingDock">
+   <div id="nativeDrawTools" role="group" aria-label="Native chart drawing tools">
+    <button class="icon" type="button" data-native-draw="crosshair" aria-label="Crosshair" title="Crosshair" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg></button>
+    <button class="icon" type="button" data-native-draw="trendline" aria-label="Trendline" title="Trendline" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5"/><circle cx="5" cy="19" r="1.7" fill="var(--chart)"/><circle cx="19" cy="5" r="1.7" fill="var(--chart)"/></svg></button>
+    <button class="icon" type="button" data-native-draw="horizontal" aria-label="Horizontal line" title="Horizontal line" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16"/></svg></button>
+    <button class="icon" type="button" data-native-draw="erase" aria-label="Erase drawing" title="Erase drawing" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 20-4-4a2 2 0 0 1 0-3l7-7a2 2 0 0 1 3 0l6 6a2 2 0 0 1 0 3l-5 5H8Zm0-11 10 10M13 20h8"/></svg></button>
+    <button class="icon" type="button" data-native-draw="clear" aria-label="Clear drawings" title="Clear drawings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16m-14 0 1 13h10l1-13M9 7V4h6v3m-5 4v5m4-5v5"/></svg></button>
+   </div>
+  </div>
+  <div class="plot">
+   <div id="chart"></div><div id="legend"></div><div id="loading"></div>
+   <div id="referenceChart" class="referenceChart" aria-label="TradingView spot reference" hidden>
+    <div id="referenceFrameBox" class="referenceFrameBox" hidden></div>
+    <div class="referenceEmpty" aria-hidden="true">No reference chart</div>
+   </div>
+  </div>
+ </div>
+ <div class="chartFoot" id="chartNativeFooter"><span id="vol"></span><span id="nativeDrawStatus" role="status" aria-live="polite"></span><span class="gold" id="chartState">Loading market data</span><div class="grow"></div><span id="clock"></span><span class="chartClockZone">UTC+7</span></div>
+ <div class="referenceFooter"><span id="referenceChartStatus" role="status"></span><a id="referenceChartLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>Chart by TradingView <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
+</section>
+<section id="depth" tabindex="-1" aria-label="Order book and trades">
+ <div class="tabs"><button class="active" id="bookTab">Order book</button><button id="tapeTab">Trades</button><div class="grow"></div><i data-lucide="layers-2" aria-hidden="true"></i></div>
+ <div class="bookTools">
+  <button data-mode="both" title="Show bids and asks" aria-label="Show bids and asks" class="selected"><b></b><b></b></button>
+  <button data-mode="bid" title="Show bids only" aria-label="Show bids only"><b></b><b></b></button>
+  <button data-mode="ask" title="Show asks only" aria-label="Show asks only"><b></b><b></b></button>
+  <div class="grow"></div><select id="group" aria-label="Price grouping"></select>
+ </div>
+ <div id="bookHead" class="level"><span>Price</span><span>Size</span><span>Total</span></div><div id="book"></div><div id="ratio"></div>
+</section>
+<section id="ticket" tabindex="-1" aria-labelledby="ticketTitle">
+ <div class="orderHead"><h2 id="ticketTitle">Order</h2><div class="grow"></div><button id="marginMode">Cross <i data-lucide="info" aria-hidden="true"></i></button><button id="leverage" aria-label="Leverage">—</button></div>
+ <div class="toggle" aria-label="Order direction"><button id="long" class="active"><i data-lucide="trending-up" aria-hidden="true"></i>Long</button><button id="short"><i data-lucide="trending-down" aria-hidden="true"></i>Short</button></div>
+ <div class="tabs" aria-label="Order type"><button id="market" class="active">Market</button><button id="limit">Limit</button></div>
+ <div class="row"><span>Available margin</span><strong id="available">—</strong></div>
+ <div class="orderInput" id="limitBox" hidden><label for="limitPrice">Limit price</label><div class="field"><input id="limitPrice" inputmode="decimal" placeholder="0.0" autocomplete="off"><button id="mid">Mid</button></div></div>
+ <div class="orderInput"><label for="amount">Order size</label><div class="field"><input id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off"><select id="unit" aria-label="Order size unit"><option>USD</option><option>BTC</option></select></div></div>
+ <input type="range" min="0" max="100" step="1" value="0" id="size" aria-label="Percentage of available margin">
+ <div id="percents"></div>
+ <div class="protectionTicket">
+  <button type="button" id="protect" aria-expanded="false" aria-controls="protectionEditor"><span class="protectionLabel"><i data-lucide="layers-2" aria-hidden="true"></i>Take profit / Stop loss</span><span class="protectionBadge" id="protectionBadge" hidden></span><i class="protectionChevron" data-lucide="chevron-down" aria-hidden="true"></i></button>
+  <div class="protectionEditor" id="protectionEditor" role="group" aria-label="Draft take profit and stop loss" aria-describedby="protectionDraftHelp" hidden>
+   <div class="protectionReference"><span>Reference mark</span><output id="protectionMark" aria-label="Reference mark price">—</output></div>
+   <div class="protectionUnits" aria-hidden="true"><span></span><span>Trigger price</span><span>From mark</span></div>
+   <div class="protectionRow">
+    <strong>Take profit</strong>
+    <label class="protectionField"><span class="srOnly">Take profit trigger price in USDso</span><input id="draftTp" inputmode="decimal" autocomplete="off" placeholder="0.00"><span aria-hidden="true">USDso</span></label>
+    <label class="protectionField"><span class="srOnly">Take profit percentage from mark</span><input id="draftTpPercent" inputmode="decimal" autocomplete="off" placeholder="+2.00"><span aria-hidden="true">%</span></label>
+   </div>
+   <div class="protectionRow">
+    <strong>Stop loss</strong>
+    <label class="protectionField"><span class="srOnly">Stop loss trigger price in USDso</span><input id="draftSl" inputmode="decimal" autocomplete="off" placeholder="0.00"><span aria-hidden="true">USDso</span></label>
+    <label class="protectionField"><span class="srOnly">Stop loss percentage from mark</span><input id="draftSlPercent" inputmode="decimal" autocomplete="off" placeholder="-1.50"><span aria-hidden="true">%</span></label>
+   </div>
+   <p class="protectionHelp" id="protectionDraftHelp">Draft only; review and sign stops separately after a verified fill.</p>
+   <p class="protectionError" id="protectionError" role="status" hidden></p>
+   <div class="protectionActions"><button type="button" id="clearProtectionDraft" hidden>Clear</button><button type="button" id="saveProtectionDraft">Save draft</button></div>
+  </div>
+  <div class="protectionStatus" id="protectionStatus" hidden></div>
+ </div>
+ <div id="estimate"></div>
+ <button id="submit" class="primary">Connect wallet</button>
+ <div id="hint"></div>
+ <p class="orderNetwork"><i data-lucide="orbit" aria-hidden="true"></i>Somnia Tokyo mainnet · Real funds</p>
+</section>
+<div class="dataLedger" aria-label="Account activity">
+ <div class="ledgerMast"><h2>Activity</h2><span>Selected market</span></div>
+<section id="activity" tabindex="-1" aria-label="Trading activity">
+ <div class="tabs"><button class="active" data-page="positions">Positions <em id="np">0</em></button><button data-page="orders">Open orders <em id="no">0</em></button><button data-page="history">Fills</button><div class="grow"></div><button class="icon" id="export" title="Export fills CSV" aria-label="Export fills CSV"><i data-lucide="download" aria-hidden="true"></i></button></div>
+ <div id="table" tabindex="0" aria-label="Trading activity table"></div><div id="receipt"></div>
+</section>
+<section id="balance" aria-labelledby="marginTitle">
+ <div class="orderHead"><h2 id="marginTitle">Margin balances</h2><div class="grow"></div><button id="fund"><i data-lucide="arrow-down-up" aria-hidden="true"></i>Add funds</button></div>
+ <div id="equity"></div>
+</section>
+</div></main>
+<footer>
+ <button id="connection" data-info>Connecting…</button><span id="block"></span><div class="grow"></div>
+ <span class="network"><i data-lucide="orbit" aria-hidden="true"></i>Somnia Tokyo<span class="footer-divider" aria-hidden="true"></span>Mainnet</span>
+ <a href="https://app.somniax.io/docs/developers/perps" target="_blank" rel="noopener noreferrer">Docs <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+</footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="modalHead"><h2 id="dialogTitle"></h2><button class="icon" id="dismiss" title="Close dialog" aria-label="Close dialog"><i data-lucide="x" aria-hidden="true"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>

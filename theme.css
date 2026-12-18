@@ -1,0 +1,210 @@
+/* Matte Black: monochrome trading surfaces. Standard retains the paper palette. */
+:root{color-scheme:dark;
+ --bg:#000000;
+ --bar:#000000;
+ --panel:#000000;
+ --chart:#000000;
+ --surface:#101010;
+ --raised:#181818;
+ --line:#2f2f2f;
+ --subline:#222222;
+ --control:#686868;
+ --text:#f2f2f2;
+ --muted:#a3a3a3;
+ --soft:#858585;
+ --accent:#ededed;
+ --link:#62b7ff;
+ --green:#57d3a5;
+ --red:#ff7f94;
+ --gold:#d4d4d4;
+ --info:#ededed;
+ --ink:#f2f2f2;
+ --paper:#000000;
+ --field:#0d0d0d;
+ --rule:#333333;
+ --thin:#252525;
+ --cobalt:#ededed;
+ --oxide:#a3a3a3;
+ --action:#ededed;
+ --action-ink:#0a0a0a;
+ --action-hover:#d6d6d6;
+ --accent-ink:#0a0a0a;
+ --sell-action:#171717;
+ --sell-hover:#222222;
+ --mast:#000000;
+ --well:#0b0b0b;
+ --toolbar:#000000;
+ --reserve:#0b0b0b;
+ --mast-strip:#080808;
+ --spine:#080808;
+ --rail-hover:#111111;
+ --topline:#2f2f2f;
+ --soft-control:#686868;
+ --watch:#000000;
+ --watch-hover:#131313;
+ --watch-active:#111111;
+ --watch-rule:#393939;
+ --watch-divider:#252525;
+ --watch-label:#a3a3a3;
+ --watch-text:#f2f2f2;
+ --watch-positive:#57d3a5;
+ --watch-negative:#ff7f94;
+ --watch-focus:#ededed;
+ --watch-icon:#a3a3a3;
+ --up-field:#101010;
+ --up-border:#4c4c4c;
+ --up-text:#57d3a5;
+ --down-field:#101010;
+ --down-border:#4c4c4c;
+ --down-text:#ff7f94;
+ --chosen:#171717;
+ --chosen-mobile:#171717;
+ --choice-rule:#575757;
+ --tool-selected:#171717;
+ --thumb-track:#383838;
+ --hover:#ffffff10;
+ --hover-accent:#ffffff12;
+ --scroll-thumb:#4a4a4a;
+ --notice:#151515;
+ --receipt:#0c0c0c;
+ --positive-pane:#0c0c0c;
+ --receipt-bad:#101010;
+ --receipt-bad-rule:#8c515d;
+ --receipt-good-rule:#487461;
+ --connection-ok:#57d3a5;
+ --connection-bad:#ff7f94;
+ --overlay:#000000c2;
+ --depth-bid:#2b7c6220;
+ --depth-ask:#aa425626;
+ --reading:#000000;
+ --ticket-paper:#000000;
+ --ledger-paper:#000000;
+ --order-fill:#ededed;
+ --order-ink:#0a0a0a;
+ --order-hover:#d6d6d6;
+}
+:root[data-theme="standard"]{color-scheme:light;
+ --bg:#eee8dc;
+ --bar:#f3ede1;
+ --panel:#faf6ec;
+ --chart:#faf6ec;
+ --surface:#f0eadd;
+ --raised:#e6dece;
+ --line:#b9b1a2;
+ --subline:#d6cebf;
+ --control:#788278;
+ --text:#212821;
+ --muted:#545e54;
+ --soft:#626b60;
+ --accent:#2851a0;
+ --green:#254d98;
+ --red:#a34c29;
+ --gold:#805323;
+ --info:#2851a0;
+ --ink:#212821;
+ --paper:#faf6ec;
+ --field:#f4f0e6;
+ --rule:#a59f91;
+ --thin:#d2c9b9;
+ --cobalt:#2851a0;
+ --oxide:#a34c29;
+ --action:#2851a0;
+ --action-ink:#f0f3f8;
+ --action-hover:#193a80;
+ --accent-ink:#fbf7f0;
+ --sell-action:#a34c29;
+ --sell-hover:#80381d;
+ --mast:#f7f2e7;
+ --well:#fbf8f0;
+ --toolbar:#f4eee1;
+ --reserve:#f2ecdf;
+ --mast-strip:#e7dfd0;
+ --spine:#f0e8da;
+ --rail-hover:#e5dfd1;
+ --topline:#212821;
+ --soft-control:#a5a395;
+ --watch:#273128;
+ --watch-hover:#3a493e;
+ --watch-active:#384638;
+ --watch-rule:#819283;
+ --watch-divider:#667063;
+ --watch-label:#d8dacf;
+ --watch-text:#f7f3e9;
+ --watch-positive:#b4d7ff;
+ --watch-negative:#ffd2af;
+ --watch-focus:#a7c7ff;
+ --watch-icon:#eee7d8;
+ --up-field:#e6edf7;
+ --up-border:#8297b2;
+ --up-text:#234788;
+ --down-field:#f2e5db;
+ --down-border:#a96b51;
+ --down-text:#934226;
+ --chosen:#e4e9f5;
+ --chosen-mobile:#e5eaf3;
+ --choice-rule:#879ab3;
+ --tool-selected:#eee7db;
+ --thumb-track:#b3b0a5;
+ --hover:#2128210b;
+ --hover-accent:#2851a017;
+ --scroll-thumb:#8a8b7f;
+ --notice:#212821;
+ --receipt:#f6f0e3;
+ --positive-pane:#e8eee1;
+ --receipt-bad:#f5e4d8;
+ --receipt-bad-rule:#ae6a52;
+ --receipt-good-rule:#7f9272;
+ --connection-ok:#23694f;
+ --connection-bad:#914127;
+ --overlay:#20261f91;
+ --depth-bid:#2b52a31d;
+ --depth-ask:#b75f261e;
+ --reading:#f6f0e5;
+ --ticket-paper:#faf6ec;
+ --ledger-paper:#f6f0e5;
+ --order-fill:#2851a0;
+ --order-ink:#f0f3f8;
+ --order-hover:#193a80;
+}
+.logo .brandGlyph{content:url('logo.svg')}
+:root[data-theme="standard"] .logo .brandGlyph{content:url('logo-standard.svg')}
+.theme-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0;margin:0;padding:0;border:0}
+.theme-picker legend{margin-bottom:6px;font:700 10px/1.3 Consolas,ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--cobalt)}
+.theme-choice{position:relative;display:grid;grid-template-columns:14px minmax(0,1fr);grid-template-areas:'radio sample' 'radio title' 'radio caption';align-items:start;gap:4px 8px;min-width:0;padding:8px;border:1px solid var(--control);background:var(--surface);cursor:pointer}
+.theme-choice input{grid-area:radio;width:14px;height:14px;margin-top:3px;accent-color:var(--accent)}
+.theme-choice:has(input:checked){border-color:var(--accent);box-shadow:inset 2px 0 var(--accent)}
+.theme-choice:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.theme-choice strong{grid-area:title;text-align:left!important;font-size:12px}
+.theme-choice small{grid-area:caption;white-space:normal;font-size:10px}
+.theme-sample{grid-area:sample;display:block;height:19px;border:1px solid #6d685d;background:linear-gradient(to right,#000000 0 62%,#181818 62% 100%)}
+.theme-sample.paper{background:linear-gradient(to right,#faf6ec 0 62%,#e0d6c4 62% 100%)}
+#themeStatus:not(:empty){font-size:11px;color:var(--gold)}
+.theme-settings-line{display:grid;gap:5px;border-top:1px solid var(--thin);padding-top:10px}
+@media(max-width:930px){
+ header.topbar #portfolio{display:flex}
+ header.topbar .wallet span{display:none}
+ header.topbar .wallet{width:44px;min-width:44px;height:44px;padding:0}
+ .topbar nav button{padding-inline:6px}
+}
+@media(max-width:355px){
+ header.topbar .logo{font-size:19px;margin-right:0}
+ header.topbar .logo .brandGlyph{width:24px;height:25px}
+ .topbar nav button{font-size:11px;padding-inline:5px}
+ .topbar .icon{width:29px}
+ .topbar{gap:2px}
+}
+
+/* Keep trade direction in the text, not in colored panels. */
+:root:not([data-theme="standard"]) :is(.primary.sell,#submit.sell){
+ background:var(--sell-action);color:var(--red)!important;border-color:var(--control)
+}
+:root:not([data-theme="standard"]) :is(.primary.sell,#submit.sell):not(:disabled):hover{background:var(--sell-hover)}
+:root:not([data-theme="standard"]) .logo .brandGlyph{filter:grayscale(1)}
+:root:not([data-theme="standard"]) .basisWorkspace .wsTable{border-top-width:1px}
+
+:root:not([data-theme="standard"]) :is(.chartFoot a,#content a:not(.primary),footer a,#receipt a,#timing a){
+ color:var(--link)
+}
+:root:not([data-theme="standard"]) :is(.chartFoot a,#content a:not(.primary),footer a,#receipt a,#timing a):hover{
+ text-decoration:underline
+}
